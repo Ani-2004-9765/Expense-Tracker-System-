@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Expense</title>
+</head>
+<body>
+
+<h1>Edit Expense</h1>
+
+<form action="/updateExpense/<%= expense._id %>" method="post">
+
+    <input type="text" name="title" value="<%= expense.title %>">
+    <br><br>
+
+    <input type="text" name="category" value="<%= expense.category %>">
+    <br><br>
+
+    <input type="number" name="amount" value="<%= expense.amount %>">
+    <br><br>
+
+    <input
+        type="date"
+        name="date"
+        value="<%= expense.date.toISOString().split('T')[0] %>"
+    >
+    <br><br>
+
+    <textarea name="description"><%= expense.description %></textarea>
+    <br><br>
+
+    <button type="submit">Update Expense</button>
+
+</form>
+
+</body>
+</html>

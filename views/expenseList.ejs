@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expenses</title>
+</head>
+<body>
+
+<h1>All Expenses</h1>
+
+<table border="1">
+
+<tr>
+    <th>Title</th>
+    <th>Category</th>
+    <th>Amount</th>
+    <th>Date</th>
+    <th>Description</th>
+    <th>Action</th>
+</tr>
+
+<% expenses.forEach((expense)=>{ %>
+
+<tr>
+
+    <td><%= expense.title %></td>
+
+    <td><%= expense.category %></td>
+
+    <td><%= expense.amount %></td>
+
+    <td><%= expense.date.toDateString() %></td>
+
+    <td><%= expense.description %></td>
+
+    <td>
+
+        <a href="/editExpense/<%= expense._id %>">Edit</a>
+
+        <a href="/deleteExpense/<%= expense._id %>">
+            Delete
+        </a>
+
+    </td>
+
+</tr>
+
+<% }) %>
+
+</table>
+
+<br>
+
+<a href="/dashboard">Dashboard</a>
+
+</body>
+</html>
